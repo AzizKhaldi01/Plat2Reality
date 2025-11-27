@@ -1,0 +1,352 @@
+{
+  "metadata": {
+    "scale": "1:100",
+    "units": "feet",
+    "totalArea": 1046529.0,
+    "processingTime": "2.3s"
+  },
+  "walls": [
+    {
+      "id": "w1",
+      "start": {
+        "x": 170,
+        "y": 166
+      },
+      "end": {
+        "x": 883,
+        "y": 167
+      },
+      "thickness": 0.041666666666666664,
+      "height": 9,
+      "type": "wall"
+    },
+    {
+      "id": "w2",
+      "start": {
+        "x": 152,
+        "y": 759
+      },
+      "end": {
+        "x": 164,
+        "y": 161
+      },
+      "thickness": 0.041666666666666664,
+      "height": 9,
+      "type": "wall"
+    },
+    {
+      "id": "w3",
+      "start": {
+        "x": 882,
+        "y": 775
+      },
+      "end": {
+        "x": 883,
+        "y": 168
+      },
+      "thickness": 0.041666666666666664,
+      "height": 9,
+      "type": "wall"
+    },
+    {
+      "id": "w4",
+      "start": {
+        "x": 709,
+        "y": 452
+      },
+      "end": {
+        "x": 881,
+        "y": 453
+      },
+      "thickness": 0.041666666666666664,
+      "height": 9,
+      "type": "wall"
+    },
+    {
+      "id": "w5",
+      "start": {
+        "x": 170,
+        "y": 752
+      },
+      "end": {
+        "x": 632,
+        "y": 751
+      },
+      "thickness": 0.041666666666666664,
+      "height": 9,
+      "type": "wall"
+    },
+    {
+      "id": "w6",
+      "start": {
+        "x": 626,
+        "y": 453
+      },
+      "end": {
+        "x": 625,
+        "y": 168
+      },
+      "thickness": 0.041666666666666664,
+      "height": 9,
+      "type": "wall"
+    },
+    {
+      "id": "w7",
+      "start": {
+        "x": 398,
+        "y": 453
+      },
+      "end": {
+        "x": 397,
+        "y": 168
+      },
+      "thickness": 0.041666666666666664,
+      "height": 9,
+      "type": "wall"
+    },
+    {
+      "id": "w8",
+      "start": {
+        "x": 620,
+        "y": 774
+      },
+      "end": {
+        "x": 881,
+        "y": 775
+      },
+      "thickness": 0.041666666666666664,
+      "height": 9,
+      "type": "wall"
+    },
+    {
+      "id": "w9",
+      "start": {
+        "x": 696,
+        "y": 583
+      },
+      "end": {
+        "x": 881,
+        "y": 582
+      },
+      "thickness": 0.041666666666666664,
+      "height": 9,
+      "type": "wall"
+    },
+    {
+      "id": "w10",
+      "start": {
+        "x": 628,
+        "y": 583
+      },
+      "end": {
+        "x": 629,
+        "y": 780
+      },
+      "thickness": 0.041666666666666664,
+      "height": 9,
+      "type": "wall"
+    },
+    {
+      "id": "w11",
+      "start": {
+        "x": 480,
+        "y": 452
+      },
+      "end": {
+        "x": 590,
+        "y": 453
+      },
+      "thickness": 0.041666666666666664,
+      "height": 9,
+      "type": "wall"
+    },
+    {
+      "id": "w12",
+      "start": {
+        "x": 209,
+        "y": 452
+      },
+      "end": {
+        "x": 316,
+        "y": 453
+      },
+      "thickness": 0.041666666666666664,
+      "height": 9,
+      "type": "wall"
+    },
+    {
+      "id": "w13",
+      "start": {
+        "x": 154,
+        "y": 452
+      },
+      "end": {
+        "x": 234,
+        "y": 453
+      },
+      "thickness": 0.041666666666666664,
+      "height": 9,
+      "type": "wall"
+    },
+    {
+      "id": "w14",
+      "start": {
+        "x": 627,
+        "y": 451
+      },
+      "end": {
+        "x": 514,
+        "y": 453
+      },
+      "thickness": 0.041666666666666664,
+      "height": 9,
+      "type": "wall"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "r1",
+      "bounds": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1023
+        },
+        {
+          "x": 1023,
+          "y": 1023
+        },
+        {
+          "x": 1023,
+          "y": 0
+        }
+      ],
+      "area": 1046529.0,
+      "type": "bedroom",
+      "name": "Master Bedroom",
+      "ai_furniture": [
+        {
+          "type": "bed",
+          "category": "bed",
+          "color": "#1A237E",
+          "dimensions": {
+            "width": 5,
+            "height": 2,
+            "depth": 6.5
+          },
+          "position_hint": "center"
+        },
+        {
+          "type": "nightstand",
+          "category": "storage",
+          "color": "#3949AB",
+          "dimensions": {
+            "width": 1.5,
+            "height": 2,
+            "depth": 1.5
+          },
+          "position_hint": "wall"
+        }
+      ],
+      "ai_materials": {
+        "wallColor": "#E0F7FA",
+        "floorColor": "#8D6E63"
+      }
+    }
+  ],
+  "doors": [],
+  "windows": [],
+  "settings": {
+    "wall_height": 9,
+    "wall_thickness": 0.041666666666666664,
+    "scale_factor": 1
+  },
+  "ai_config": {
+    "global_settings": {
+      "theme": "Modern Minimalist",
+      "wallHeight": 9,
+      "globalWallColor": "#F5F5F5",
+      "globalFloorColor": "#D2B48C"
+    },
+    "rooms": [
+      {
+        "id": "room_0",
+        "type": "bedroom",
+        "name": "Master Bedroom",
+        "wallColor": "#E0F7FA",
+        "floorColor": "#8D6E63",
+        "furniture": [
+          {
+            "type": "bed",
+            "category": "bed",
+            "color": "#1A237E",
+            "dimensions": {
+              "width": 5,
+              "height": 2,
+              "depth": 6.5
+            },
+            "position_hint": "center"
+          },
+          {
+            "type": "nightstand",
+            "category": "storage",
+            "color": "#3949AB",
+            "dimensions": {
+              "width": 1.5,
+              "height": 2,
+              "depth": 1.5
+            },
+            "position_hint": "wall"
+          }
+        ],
+        "lights": [
+          {
+            "type": "point",
+            "color": "#FFF9C4",
+            "intensity": 0.8,
+            "position": {
+              "x": 0,
+              "y": 8,
+              "z": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "room_1",
+        "type": "kitchen",
+        "name": "Kitchen",
+        "wallColor": "#FFFFFF",
+        "floorColor": "#EEEEEE",
+        "furniture": [
+          {
+            "type": "dining_table",
+            "category": "table",
+            "color": "#5D4037",
+            "dimensions": {
+              "width": 4,
+              "height": 2.5,
+              "depth": 4
+            },
+            "position_hint": "center"
+          }
+        ],
+        "lights": [
+          {
+            "type": "spot",
+            "color": "#FFFFFF",
+            "intensity": 1.0,
+            "position": {
+              "x": 0,
+              "y": 8,
+              "z": 0
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
