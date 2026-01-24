@@ -129,8 +129,63 @@ export function buildSceneFromData(data: any, settings?: Settings) {
                 mesh.rotation.x = Math.PI / 2; // Rotate to XZ plane
                 mesh.position.y = 0.02; // Slightly above zero to avoid z-fighting with grid
                 group.add(mesh);
+
+                // Add room label if room has a label
+                if (room.label) {
+                    // Calculate room center
+                    const centerX = room.bounds.reduce((sum: number, p: any) => sum + p.x, 0) / room.bounds.length;
+                    const centerY = room.bounds.reduce((sum: number, p: any) => sum + p.y, 0) / room.bounds.length;
+
+                    const labelX = transformX(centerX);
+                    const labelZ = transformZ(centerY);
+
+                    // Create text sprite
+                    const canvas = document.createElement('canvas');
+                    const context = canvas.getContext('2d');
+                    if (context) {
+                        canvas.width = 512;
+                        canvas.height = 128;
+
+                        // Background
+                        context.fillStyle = 'rgba(255, 255, 255, 0.9)';
+                        context.roundRect(0, 0, canvas.width, canvas.height, 20);
+                        context.fill();
+
+                        // Border
+                        context.strokeStyle = '#3b82f6';
+                        context.lineWidth = 4;
+                        context.roundRect(0, 0, canvas.width, canvas.height, 20);
+                        context.stroke();
+
+                        // Text
+                        context.fillStyle = '#1e293b';
+                        context.font = 'bold 48px Arial, sans-serif';
+                        context.textAlign = 'center';
+                        context.textBaseline = 'middle';
+                        context.fillText(room.label.toUpperCase(), canvas.width / 2, canvas.height / 2);
+
+                        // Create texture from canvas
+                        const texture = new THREE.CanvasTexture(canvas);
+                        texture.needsUpdate = true;
+
+                        // Create sprite
+                        const spriteMaterial = new THREE.SpriteMaterial({
+                            map: texture,
+                            transparent: true,
+                            depthTest: false,
+                            depthWrite: false
+                        });
+
+                        const sprite = new THREE.Sprite(spriteMaterial);
+                        sprite.position.set(labelX, 0.1, labelZ); // Slightly above floor
+                        sprite.scale.set(8, 2, 1); // Adjust size as needed
+
+                        group.add(sprite);
+                    }
+                }
             }
         });
+
 
         // Add a base floor for gaps
         const scaledWidth = width * scale;

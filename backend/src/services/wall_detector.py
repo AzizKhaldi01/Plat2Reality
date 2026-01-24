@@ -53,33 +53,23 @@ class WallDetector:
     def preprocess_image(self, binary_image: np.ndarray) -> np.ndarray:
         """Remove text and small artifacts using OCR and directional filtering."""
         img = binary_image.copy()
+        height, width = img.shape[:2]
         
         # Ensure binary
         if img.max() > 1:
             img = (img > 127).astype(np.uint8) * 255
         
-        # 1. OCR-based text removal (if available)
-        if self.use_ocr and self.ocr_remover and self.ocr_remover.tesseract_available:
-            print("Using OCR for text removal...")
-            img = self.ocr_remover.remove_text_regions(img)
-        else:
-            print("OCR not available, using pattern-based filtering...")
-            
-        # 2. Basic noise removal
-        kernel_noise = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
-        img = cv2.morphologyEx(img, cv2.MORPH_OPEN, kernel_noise)
-
-        # 3. Directional Morphological Filtering (adaptive kernel size)
-        height, width = img.shape[:2]
-        # Scale kernel size based on image resolution
-        min_structure_length = max(20, int(width * 0.015))  # ~1.5% of width
+        # Define structural elements for morphological operations
+        # These sizes determine the minimum length of lines to preserve
+        # Shorter lines (like text segments) will be removed
+        min_line_len = max(20, int(min(height, width) * 0.02))
         
-        # Horizontal kernel
-        horizontal_kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (min_structure_length, 1))
+        # Detect horizontal lines
+        horizontal_kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (min_line_len, 1))
         detect_horizontal = cv2.morphologyEx(img, cv2.MORPH_OPEN, horizontal_kernel)
         
-        # Vertical kernel
-        vertical_kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (1, min_structure_length))
+        # Detect vertical lines
+        vertical_kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (1, min_line_len))
         detect_vertical = cv2.morphologyEx(img, cv2.MORPH_OPEN, vertical_kernel)
         
         # Combine

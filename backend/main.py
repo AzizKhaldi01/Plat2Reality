@@ -1,17 +1,25 @@
 import sys, os
+from dotenv import load_dotenv
+
+# Load environment variables first
+load_dotenv()
+
 sys.path.append(os.path.join(os.path.dirname(__file__), 'src'))
 
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import uvicorn
 import os
-from dotenv import load_dotenv
 from pathlib import Path
 import uuid
 import shutil
 from typing import Optional
+
+# Import routers
+from api.floorplan.build_3d_model import router as floorplan_router
 
 # Import services
 from src.services.image_processor import ImageProcessor
@@ -21,8 +29,7 @@ from src.services.feature_detector import FeatureDetector
 from src.services.ai_generator import AIGenerator
 from src.utils.geometry import GeometryUtils
 
-# Load environment variables
-load_dotenv()
+# Environment variables loaded at startup
 
 # Initialize FastAPI app
 app = FastAPI(
@@ -32,15 +39,15 @@ app = FastAPI(
 )
 
 # CORS configuration
-origins = os.getenv("", "*").split(",")
+origins = os.getenv("*", "*").split(",")
+# CORS configuration - Allow all origins
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 # Configuration
 UPLOAD_DIR = Path(os.getenv("UPLOAD_DIR", "./uploads"))
 MODELS_DIR = Path(os.getenv("MODELS_DIR", "./models"))
@@ -49,6 +56,12 @@ MAX_FILE_SIZE = int(os.getenv("MAX_FILE_SIZE", 10485760))  # 10MB
 # Create directories
 UPLOAD_DIR.mkdir(exist_ok=True)
 MODELS_DIR.mkdir(exist_ok=True)
+
+# Mount static files for models
+app.mount("/models", StaticFiles(directory=str(MODELS_DIR)), name="models")
+
+# Include routers
+app.include_router(floorplan_router, prefix="/api/floorplan", tags=["floorplan"])
 
 # Pydantic models
 class ProcessRequest(BaseModel):
@@ -144,7 +157,6 @@ async def process_floorplan(request: ProcessRequest):
         # Initialize processors
         image_processor = ImageProcessor()
         wall_detector = WallDetector()
-        room_detector = RoomDetector()
         room_detector = RoomDetector()
         feature_detector = FeatureDetector()
         ai_generator = AIGenerator()

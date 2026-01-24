@@ -1,0 +1,237 @@
+{
+    "metadata": {
+        "imageWidth": 2048,
+        "imageHeight": 1536,
+        "estimatedScale": 50,
+        "scaleInfo": "1cm = 1m (estimated from image)"
+    },
+    "walls": [
+        {
+            "id": "w1",
+            "start": [
+                100,
+                200
+            ],
+            "end": [
+                500,
+                200
+            ],
+            "thickness": 10,
+            "type": "exterior"
+        },
+        {
+            "id": "w2",
+            "start": [
+                500,
+                200
+            ],
+            "end": [
+                500,
+                600
+            ],
+            "thickness": 10,
+            "type": "exterior"
+        },
+        {
+            "id": "w3",
+            "start": [
+                500,
+                600
+            ],
+            "end": [
+                100,
+                600
+            ],
+            "thickness": 10,
+            "type": "exterior"
+        },
+        {
+            "id": "w4",
+            "start": [
+                100,
+                600
+            ],
+            "end": [
+                100,
+                200
+            ],
+            "thickness": 10,
+            "type": "exterior"
+        },
+        {
+            "id": "w5",
+            "start": [
+                300,
+                200
+            ],
+            "end": [
+                300,
+                600
+            ],
+            "thickness": 8,
+            "type": "interior"
+        }
+    ],
+    "doors": [
+        {
+            "id": "d1",
+            "position": [
+                250,
+                200
+            ],
+            "width": 30,
+            "angle": 0,
+            "type": "single"
+        },
+        {
+            "id": "d2",
+            "position": [
+                300,
+                400
+            ],
+            "width": 28,
+            "angle": 90,
+            "type": "single"
+        }
+    ],
+    "windows": [
+        {
+            "id": "win1",
+            "position": [
+                150,
+                200
+            ],
+            "width": 50,
+            "height": 20,
+            "angle": 0
+        },
+        {
+            "id": "win2",
+            "position": [
+                450,
+                200
+            ],
+            "width": 50,
+            "height": 20,
+            "angle": 0
+        },
+        {
+            "id": "win3",
+            "position": [
+                500,
+                400
+            ],
+            "width": 50,
+            "height": 20,
+            "angle": 90
+        }
+    ],
+    "stairs": [
+        {
+            "id": "s1",
+            "boundingBox": [
+                [
+                    350,
+                    250
+                ],
+                [
+                    450,
+                    250
+                ],
+                [
+                    450,
+                    350
+                ],
+                [
+                    350,
+                    350
+                ]
+            ],
+            "stepCount": 12,
+            "direction": "up"
+        }
+    ],
+    "rooms": [
+        {
+            "id": "r1",
+            "polygon": [
+                [
+                    100,
+                    200
+                ],
+                [
+                    300,
+                    200
+                ],
+                [
+                    300,
+                    600
+                ],
+                [
+                    100,
+                    600
+                ]
+            ],
+            "label": "living room",
+            "area": 120000,
+            "center": [
+                200,
+                400
+            ]
+        },
+        {
+            "id": "r2",
+            "polygon": [
+                [
+                    300,
+                    200
+                ],
+                [
+                    500,
+                    200
+                ],
+                [
+                    500,
+                    400
+                ],
+                [
+                    300,
+                    400
+                ]
+            ],
+            "label": "bedroom",
+            "area": 40000,
+            "center": [
+                400,
+                300
+            ]
+        },
+        {
+            "id": "r3",
+            "polygon": [
+                [
+                    300,
+                    400
+                ],
+                [
+                    500,
+                    400
+                ],
+                [
+                    500,
+                    600
+                ],
+                [
+                    300,
+                    600
+                ]
+            ],
+            "label": "kitchen",
+            "area": 40000,
+            "center": [
+                400,
+                500
+            ]
+        }
+    ]
+}
