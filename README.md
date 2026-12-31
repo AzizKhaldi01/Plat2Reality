@@ -59,7 +59,7 @@ copy .env.example .env  # Windows
 # cp .env.example .env  # macOS/Linux
 
 # Add your Gemini API key to .env
-# GEMINI_API_KEY=your_actual_api_key_here
+# GOOGLE_API_KEY=your_actual_api_key_here
 ```
 
 ### 3. Backend Setup (Optional)
@@ -131,7 +131,7 @@ npm run dev
 ### Frontend (.env)
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:8000
-GEMINI_API_KEY=your_gemini_api_key_here
+GOOGLE_API_KEY=your_gemini_api_key_here
 ```
 
 ### Backend (.env) - Optional
@@ -203,7 +203,7 @@ For detailed documentation, see [AI_FLOOR_PLAN_ANALYSIS.md](./AI_FLOOR_PLAN_ANAL
 
 ## 🐛 Troubleshooting
 
-### "GEMINI_API_KEY is not set"
+### "GOOGLE_API_KEY is not set"
 - Add your API key to `.env` file in the frontend directory
 - Restart the development server
 
@@ -241,11 +241,11 @@ Body:
 
 ## 📄 License
 
-MIT License - See LICENSE file for details
+MIT License - see [LICENSE](./LICENSE) for details
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please read CONTRIBUTING.md for guidelines.
+Contributions are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
 
 ## 📧 Support
 

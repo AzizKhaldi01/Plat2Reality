@@ -11,3 +11,7 @@ out/
 *.log
 uploads/
 models/
+__pycache__/
+*.pyc
+venv/
+*.tsbuildinfo

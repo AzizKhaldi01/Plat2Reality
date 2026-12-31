@@ -27,7 +27,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "No file uploaded" }, { status: 400 });
     }
 
-    const apiKey = "AIzaSyBYZaHvF6FYy19d05kIhfZcTqX5Fe4yHGo"
+    const apiKey = process.env.GOOGLE_API_KEY;
 
     if (!apiKey) {
       console.error("❌ ERROR: GOOGLE_API_KEY is not set");
