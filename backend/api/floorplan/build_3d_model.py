@@ -12,8 +12,11 @@ from PIL import Image
 import io
 
 router = APIRouter()
+
 def configure_gemini():
-    api_key = "AIzaSyBYZaHvF6FYy19d05kIhfZcTqX5Fe4yHGo"
+    api_key = os.getenv("GOOGLE_API_KEY")
+    if not api_key:
+        raise HTTPException(status_code=500, detail="GOOGLE_API_KEY is not set")
     genai.configure(api_key=api_key)
 
 # Configuration
@@ -39,8 +42,10 @@ def run_blender_script(model_id: str, json_path: Path, output_path: Path):
     json_abs_path = json_path.absolute()
     output_abs_path = output_path.absolute()
     
-    # Normalize path to handle potential escape character issues
-    blender_executable = str(Path(BLENDER_PATH).resolve())
+    # Accepts a full path or a command name on PATH
+    blender_executable = shutil.which(BLENDER_PATH)
+    if not blender_executable:
+        raise HTTPException(status_code=500, detail=f"Blender executable not found: {BLENDER_PATH}")
     
     cmd = [
         blender_executable,
@@ -166,6 +171,8 @@ async def build_3d_model(
         with open(json_path, "w") as f:
             json.dump(extracted_data, f, indent=2)
             
+    except HTTPException:
+        raise
     except Exception as e:
         print(f"Gemini Error: {str(e)}")
         raise HTTPException(status_code=500, detail=f"AI analysis failed: {str(e)}")

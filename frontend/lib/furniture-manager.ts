@@ -76,7 +76,8 @@ export class FurnitureManager {
     }
 
     createMesh(item: ManualFurnitureItem): THREE.Mesh {
-        const geometry = new THREE.BoxGeometry(item.scale.x, item.scale.y, item.scale.z);
+        const scale = item.scale ?? { x: 1, y: 1, z: 1 };
+        const geometry = new THREE.BoxGeometry(scale.x, scale.y, scale.z);
         const material = new THREE.MeshStandardMaterial({
             color: item.color,
             roughness: 0.7,
@@ -85,7 +86,9 @@ export class FurnitureManager {
 
         const mesh = new THREE.Mesh(geometry, material);
         mesh.position.set(item.position.x, item.position.y, item.position.z);
-        mesh.rotation.set(item.rotation.x, item.rotation.y, item.rotation.z);
+        // A plain number is a turn around the vertical axis
+        const rotation = typeof item.rotation === 'number' ? { x: 0, y: item.rotation, z: 0 } : item.rotation;
+        mesh.rotation.set(rotation.x, rotation.y, rotation.z);
         mesh.castShadow = true;
         mesh.receiveShadow = true;
         mesh.userData = { furnitureId: item.id, isManualFurniture: true };

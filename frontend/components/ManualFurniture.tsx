@@ -2,7 +2,7 @@
 import React, { useRef, useState, useEffect, Suspense } from 'react';
 import { useThree, useLoader } from '@react-three/fiber';
 import { TransformControls } from '@react-three/drei';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as THREE from 'three';
 import { useAppStore } from '@/lib/store';
 import { ManualFurnitureItem } from '@/lib/furniture-manager';

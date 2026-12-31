@@ -6,7 +6,7 @@ from typing import Dict, Any
 
 class AIGenerator:
     def __init__(self):
-        self.api_key = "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"
+        self.api_key = os.getenv("OPENAI_API_KEY")
         self.api_url = "https://api.openai.com/v1/chat/completions"
         self.model = "gpt-4o-mini"
 

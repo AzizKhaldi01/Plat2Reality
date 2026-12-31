@@ -184,7 +184,7 @@ const Scene3D = forwardRef<Scene3DHandle>((props, ref) => {
     const { selectedFurnitureId, setSelectedFurnitureId } = useAppStore();
     const [controls, setControls] = useState<any>(null);
     const [isWalking, setIsWalking] = useState(false);
-    const cameraRef = useRef<THREE.PerspectiveCamera>(null);
+    const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
     const sceneGroupRef = useRef<THREE.Group>(null);
     const walkControlsRef = useRef({ enabled: true });
 
